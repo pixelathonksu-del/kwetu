@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-soft: var(--soft);
+  --color-clay: var(--clay);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+}
+
+@keyframes sprout { from { opacity: 0; transform: scale(.55) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes hum { 50% { transform: translateX(2px); } }
+@keyframes trail { to { stroke-dashoffset: -38; } }
+
+.inka-cultural-background {
+  --cultural-wash: rgba(248, 243, 232, .68);
+  background-image:
+    linear-gradient(45deg, transparent 48%, rgba(67, 83, 47, .085) 49%, rgba(67, 83, 47, .085) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(67, 83, 47, .085) 49%, rgba(67, 83, 47, .085) 51%, transparent 52%),
+    linear-gradient(var(--cultural-wash), var(--cultural-wash)),
+    url("/soapstone-artifacts.jpg");
+  background-size: 76px 76px, 76px 76px, cover, cover;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-position: center, center, center, center;
+  background-attachment: scroll, scroll, fixed, fixed;
+}
+
+[data-dark=true].inka-cultural-background {
+  --cultural-wash: rgba(30, 26, 24, .76);
+  background-image:
+    linear-gradient(45deg, transparent 48%, rgba(220, 196, 132, .07) 49%, rgba(220, 196, 132, .07) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(220, 196, 132, .07) 49%, rgba(220, 196, 132, .07) 51%, transparent 52%),
+    linear-gradient(var(--cultural-wash), var(--cultural-wash)),
+    url("/soapstone-artifacts.jpg");
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { font-family: var(--font-sans); }
+  button, select { cursor: pointer; }
+  h1, h2, h3 { font-family: var(--font-serif); }
+  :root {
+    --paper:#f3ecdb;
+    --panel:#fffaf0;
+    --ink:#29251d;
+    --muted:#645b4c;
+    --line:#ddcfb3;
+    --leaf:#385b36;
+    --soft:#e7e8d5;
+    --clay:#a45132;
+    --rose:#a95463;
+    --rose-soft:#f0dadd;
+  }
+  [data-dark=true] {
+    color-scheme:dark;
+    --paper:#211d18;
+    --panel:#30281f;
+    --ink:#f7eedc;
+    --muted:#d5c7ae;
+    --line:#65513a;
+    --leaf:#b8ca91;
+    --soft:#3d4632;
+    --clay:#e7a27b;
+    --rose:#e6a3ad;
+    --rose-soft:#50363a;
+  }
+  [data-elder=true] :where(p,button,input,select,textarea,label,li,small) { font-size:22px !important; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
